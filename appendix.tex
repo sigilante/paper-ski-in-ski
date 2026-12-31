@@ -107,7 +107,7 @@ The stronger form is the one with content.  Over \emph{every} closed $M$ the
 proposition already follows from confluence of weak reduction, since
 $Q\,(I\,K)$ would reduce to both $\langle I\,K\rangle$ and $\langle K\rangle$,
 which have no common reduct; by the same argument no $SF$-term quotes every
-$SF$-term.  These two remarks were checked in Lean in a scratch file and are not theorems of the repository.
+$SF$-term.  Both remarks are theorems of \texttt{lean-ski} (\texttt{Ski/QuoteTwo.lean}, master \texttt{af333ad}: \texttt{no\_quote\_IK} and \texttt{sf\_no\_quote\_all}).
 
 \emph{Mechanization and the positive side.}  Proposition~\ref{prop:quote} is
 proved in \texttt{lean-ski} as \texttt{no\_quote}
@@ -116,8 +116,8 @@ proved in \texttt{lean-ski} as \texttt{no\_quote}
 $\lambda$-translation step of the printed proof but not the detour through
 factorisation and \texttt{UQ}: the translations of $S\,K\,S$ and $S\,K\,K$ both
 reduce to $\lambda z.z$, while those of their encodings have different
-$\beta$-normal forms.  It too uses only these two arguments; the two-term
-statement is not a separate theorem of the repository.  It is on normal terms
+$\beta$-normal forms.  It too uses only these two arguments, and the two-term
+statement is \texttt{no\_quote\_two\_normal} in \texttt{Ski/QuoteTwo.lean} (master \texttt{af333ad}), with the normality of the two terms as \texttt{SKS\_normal} and \texttt{SKK\_normal}.  It is on normal terms
 that their $SF$-calculus differs.  There the quoting step is internal, as their
 Theorem~4.4 implies up to conversion: \texttt{lean-ski} has an explicit closed
 term that reduces $M$ to a three-constructor Scott encoding of $M$ (ours, not
