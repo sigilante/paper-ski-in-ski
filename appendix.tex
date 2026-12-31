@@ -66,3 +66,40 @@ that behaves as a live argument) exists at \texttt{Bool}~$\to$~\texttt{Bool}
 and provably not at \texttt{Nat}~$\to$~\texttt{Bool} (\texttt{lean-ski},
 \texttt{Ski/LiftBool.lean} and \texttt{Ski/NoLift.lean}, master
 \texttt{d960d8a}).  Proposition~\ref{prop:quote} is unaffected.
+
+
+\paragraph{Note on Proposition~\ref{prop:quote} and its source.}  Three points,
+from a reading of \S\S1--4 of \citet{JayGivenWilson2011} in the copy held by the
+authors' university repository.
+
+\emph{Credit.}  The proposition is theirs in substance.  After their
+Theorem~3.2 they write that ``the metamathematical process of encoding a
+combinator onto the tape of a Turing machine is not representable by an
+$SK$-combinator''.  \S\ref{sec:paths} quotes the neighbouring sentence, that
+factorisation of an encoded term ``is a routine list operation''; the sentence
+that follows it there, that $SK$ cannot produce the encoding from a live term,
+is also theirs.  What Proposition~\ref{prop:quote} adds is the statement for
+this paper's encoding $\langle\cdot\rangle$, with $I$ primitive, and a proof.
+
+\emph{Precision.}  \S\ref{sec:related} says that factorisation of a live term
+is not representable.  Their factorisation is defined on partially applied
+operators only ($S$, $K$, $S\,M$, $S\,M\,N$, $K\,M$), because, as they note,
+a branch on ``is an application'' over all terms does not respect equality: an
+application may reduce to an operator.  The sentence should be read with that
+domain.
+
+\emph{Mechanization and the positive side.}  Proposition~\ref{prop:quote} is
+proved in \texttt{lean-ski} as \texttt{no\_quote}
+(\texttt{Ski/Quote.lean}, master \texttt{8fd9343}; axioms \texttt{propext} and
+\texttt{Quot.sound}).  The Lean proof is not the one printed here: it does not
+pass through factorisation, but uses that the $\lambda$-translations of the encodings of $S\,K\,S$ and
+$S\,K\,K$ have different $\beta$-normal forms while the translations of the
+two terms both reduce to $\lambda z.z$.  In their $SF$-calculus the quoting step is internal for normal
+terms, as their Theorem~4.4 implies up to conversion: \texttt{lean-ski} has an
+explicit term with $\mathit{quote}\,M \twoheadrightarrow \ulcorner M\urcorner$
+for every normal $M$, and an unquoter for every term
+(\texttt{Ski/SFReify.lean}, \texttt{quoteSF\_spec} and \texttt{evalSF\_spec}),
+with confluence in \texttt{Ski/SFConfluence.lean}.  This bears on the open item
+of the conclusion about self-quotation in the intensional setting; it does not
+settle it, since that item concerns \citet{Jay2016,Jay2017}, which we have not
+compared.
